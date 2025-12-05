@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WE ARE WATCHING YOU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="overlay active" id="step1">
+    <div class="modal">
+      <h2 class="glitchy">Welcome on board!</h2>
+      <p class="glitchy">
+        Discover essential tips to acquaint yourself with our features.<br>
+        We already have all your data, but let’s make it look natural :)
+      </p>
+
+      <div class="btn-row center">
+        <button class="btn secondary block-btn">Can’t exit, we need info</button>
+        <button class="btn primary" onclick="goToStep(2)">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="overlay" id="step2">
+    <div class="modal">
+      <h2 class="glitchy">We want to make sure you’re not a robot</h2>
+      <p class="glitchy">Select the images where you see cars</p>
+      <p class="glitchy small-text">
+        Also, we need to train our AI in how you act and think so you become more predictable to us
+      </p>
+
+      <div class="captcha-grid">
+        <div class="cell part1" onclick="toggleSelectable(this)"></div>
+        <div class="cell part2" onclick="toggleSelectable(this)"></div>
+        <div class="cell part3" onclick="toggleSelectable(this)"></div>
+        <div class="cell part4" onclick="toggleSelectable(this)"></div>
+        <div class="cell part5" onclick="toggleSelectable(this)"></div>
+        <div class="cell part6" onclick="toggleSelectable(this)"></div>
+        <div class="cell part7" onclick="toggleSelectable(this)"></div>
+        <div class="cell part8" onclick="toggleSelectable(this)"></div>
+        <div class="cell part9" onclick="toggleSelectable(this)"></div>
+        <div class="cell part10" onclick="toggleSelectable(this)"></div>
+        <div class="cell part11" onclick="toggleSelectable(this)"></div>
+        <div class="cell part12" onclick="toggleSelectable(this)"></div>
+        <div class="cell part13" onclick="toggleSelectable(this)"></div>
+        <div class="cell part14" onclick="toggleSelectable(this)"></div>
+        <div class="cell part15" onclick="toggleSelectable(this)"></div>
+        <div class="cell part16" onclick="toggleSelectable(this)"></div>
+      </div>
+
+      <div class="btn-row center">
+        <button class="btn secondary block-btn">Back</button>
+        <button class="btn primary" onclick="requireSelection('#step2 .selected', 3)">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="overlay" id="step3">
+    <div class="modal wide">
+      <h2 class="glitchy">Help us tailor the best experience for you</h2>
+      <p class="glitchy">
+        Which professional weakness would you prefer us to quietly compensate for?<br>
+        We already kinda know, but yeah
+      </p>
+
+      <div class="tag-grid">
+        <button class="pill glitchy" onclick="toggleSelectable(this)">Difficulty asserting yourself</button>
+        <button class="pill glitchy" onclick="toggleSelectable(this)">Fear of underperforming</button>
+        <button class="pill glitchy" onclick="toggleSelectable(this)">External validation</button>
+        <button class="pill glitchy" onclick="toggleSelectable(this)">Imposter syndrome</button>
+        <button class="pill glitchy" onclick="toggleSelectable(this)">Setting boundaries</button>
+        <button class="pill glitchy" onclick="toggleSelectable(this)">Tendency to overperform</button>
+        <button class="pill glitchy" onclick="toggleSelectable(this)">Avoidance</button>
+        <button class="pill glitchy" onclick="toggleSelectable(this)">Inability to delegate</button>
+      </div>
+
+      <div class="btn-row center">
+        <button class="btn secondary block-btn">Oops, can’t take it back</button>
+        <button class="btn primary" onclick="requireSelection('#step3 .pill.selected', 4)">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="overlay" id="step4">
+    <div class="modal long">
+      <h2 class="glitchy">Customize the publicity you want to see</h2>
+      <p class="glitchy">
+        Your mic hears more than you think… we know you're planning that trip to Paris<br>
+        and it's not with your wife ;)
+      </p>
+
+      <div class="option-card" onclick="selectSingleOption(this, '#step4')">
+        <div class="option-title">Travel</div>
+        <div class="option-text">Destinations, getaways, and experiences tailored to your interests.</div>
+      </div>
+
+      <div class="option-card" onclick="selectSingleOption(this, '#step4')">
+        <div class="option-title">Technology</div>
+        <div class="option-text">Latest devices and tools picked based on your habits.</div>
+      </div>
+
+      <div class="option-card" onclick="selectSingleOption(this, '#step4')">
+        <div class="option-title">Lifestyle</div>
+        <div class="option-text">Ideas and products tailored to your daily routines.</div>
+      </div>
+
+      <div class="btn-row center">
+        <button class="btn secondary block-btn">Oops, can’t take it back</button>
+        <button class="btn primary" onclick="requireSelection('#step4 .option-card.selected', 5)">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div class="overlay" id="step5">
+    <div class="modal">
+      <h2 class="glitchy">Do you authorize us to use your info for marketing?</h2>
+      <p class="glitchy">You already agreed without knowing what you're getting into 😄</p>
+
+      <div class="btn-row center">
+        <button class="btn secondary block-btn">Back</button>
+        <button class="btn primary" onclick="goToStep(6)">I agree</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6 -->
+  <div class="overlay" id="step6">
+    <div class="modal">
+      <h2 class="glitchy">Thank you for trusting us!</h2>
+      <p class="glitchy">You can start enjoying our seamless and friendly experience now :)</p>
+
+      <div class="btn-row center">
+        <button class="btn primary" onclick="endFlow()">Finish</button>
+      </div>
+    </div>
+  </div>
+
+
+<footer>
+  Made by Ana, Juan & Mariya
+</footer>
+
+
+  <!-- ALERT 1 — BACK -->
+  <div id="alertBack" class="alert">
+    <div class="alert-icon">ⓘ</div>
+    <div class="alert-text">
+      <strong>Error! You’re already committed to us :D</strong><br>
+      You cannot leave until we get what we want
+    </div>
+  </div>
+
+  <!-- ALERT 2 — NEXT WITHOUT SELECTION -->
+  <div id="alertSelect" class="alert">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-text">
+      <strong>You must select at least one option</strong><br>
+      Please choose something to continue
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
